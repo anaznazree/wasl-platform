@@ -53,6 +53,9 @@ class WaslCourse {
 }
 
 const List<WaslCourse> waslCoursesData = [
+  // ==========================================
+  // LEVEL 1: FOUNDATION
+  // ==========================================
   WaslCourse(
     id: 'foundation-1',
     level: 'Foundation',
@@ -131,8 +134,28 @@ const List<WaslCourse> waslCoursesData = [
         quizOptions: ['Mubtada\' (Subject)', 'Khabar (Predicate)', 'Fi\'l (Verb)'],
         correctOptionIndex: 1,
       ),
+      LessonItem(
+        stepNameEn: '03 • Connect',
+        stepNameAr: '٠٣ • الربط',
+        titleEn: 'Demonstrative Pronouns (أَسْمَاءُ الْإِشَارَةِ)',
+        titleAr: 'أسماء الإشارة للقريب',
+        arabicExample: 'هٰذَا كِتَابٌ  |  هٰذِهِ مَدْرَسَةٌ',
+        transliteration: 'Hadha Kitabun  |  Hadhihi Madrasatun',
+        explanationEn:
+            'Use هٰذَا (Hadha) to point to masculine singular nouns and هٰذِهِ (Hadhihi) for feminine singular nouns (often ending in Taa Marbutah ـة).',
+        explanationAr:
+            'نستخدم (هٰذَا) للإشارة إلى المفرد المذكر، و(هٰذِهِ) للإشارة إلى المفرد المؤنث المختوم غالبًا بتاء مربوطة (ـة).',
+        quizQuestionEn: 'Which demonstrative pronoun matches "مَكْتَبَةٌ" (Library)?',
+        quizQuestionAr: 'أيّ اسم إشارة يناسب كلمة "مَكْتَبَةٌ"؟',
+        quizOptions: ['هٰذَا (Hadha)', 'هٰذِهِ (Hadhihi)', 'هٰؤُلَاءِ (Ha\'ula\'i)'],
+        correctOptionIndex: 1,
+      ),
     ],
   ),
+
+  // ==========================================
+  // LEVEL 2: INTERMEDIATE
+  // ==========================================
   WaslCourse(
     id: 'intermediate-1',
     level: 'Intermediate',
@@ -161,8 +184,62 @@ const List<WaslCourse> waslCoursesData = [
         quizOptions: ['عَلِمَ', 'عَلَّمَ', 'تَعَلَّمَ'],
         correctOptionIndex: 1,
       ),
+      LessonItem(
+        stepNameEn: '04 • Express',
+        stepNameAr: '٠٤ • التعبير',
+        titleEn: 'Active & Passive Participles (اسْمُ الْفَاعِلِ وَالْمَفْعُولِ)',
+        titleAr: 'اسم الفاعل واسم المفعول',
+        arabicExample: 'كَاتِبٌ (Writer)  |  مَكْتُوبٌ (Written)',
+        transliteration: 'Katibun (Doer)  |  Maktubun (Receiver)',
+        explanationEn:
+            'The pattern فَاعِلٌ identifies the doer of an action (كَاتِبٌ = writer), whereas مَفْعُولٌ identifies what receives the action (مَكْتُوبٌ = written).',
+        explanationAr:
+            'يُصاغ اسم الفاعل من الثلاثي على وزن (فَاعِل) للدلالة على من قام بالفعل، واسم المفعول على وزن (مَفْعُول) للدلالة على من وقع عليه الفعل.',
+        quizQuestionEn: 'What does "مَفْهُومٌ" (Pattern: مَفْعُولٌ) mean?',
+        quizQuestionAr: 'ما معنى كلمة "مَفْهُومٌ" على وزن (مَفْعُول)؟',
+        quizOptions: ['One who understands', 'Understood / Comprehended', 'To understand'],
+        correctOptionIndex: 1,
+      ),
     ],
   ),
+  WaslCourse(
+    id: 'intermediate-2',
+    level: 'Intermediate',
+    titleEn: 'The Idafah (Possessive Structure)',
+    titleAr: 'التركيب الإضافي (المضاف والمضاف إليه)',
+    summaryEn:
+        'Link nouns naturally to express possession, association, and compound concepts.',
+    summaryAr:
+        'ربط الأسماء بدقة للتعبير عن الملكية والانتساب والتراكيب الاسمية المتتابعة.',
+    duration: '6 Weeks',
+    moduleCount: 7,
+    lessons: [
+      LessonItem(
+        stepNameEn: '02 • Understand',
+        stepNameAr: '٠٢ • الفهم',
+        titleEn: 'Rules of Mudaf & Mudaf Ilayhi',
+        titleAr: 'أحكام المضاف والمضاف إليه',
+        arabicExample: 'بَابُ الْبَيْتِ  |  كِتَابُ الطَّالِبِ',
+        transliteration: 'Babu al-Bayti (Door of the house)  |  Kitabu at-Talibi',
+        explanationEn:
+            'The first noun (Mudaf) never takes "Al-" (ال) or Tanwin (ـٌ). The second noun (Mudaf Ilayhi) is always in the genitive Majrur case ending with Kasrah (ـِ).',
+        explanationAr:
+            'يُجرّد المضاف من (ال) والتنوين، بينما يكون المضاف إليه مجرورًا دائمًا وعلامة جره الكسرة الظاهرة في المفرد.',
+        quizQuestionEn: 'Why does "كِتَابُ" in "كِتَابُ الطَّالِبِ" have no Tanwin?',
+        quizQuestionAr: 'لماذا حُذف التنوين من كلمة "كِتَابُ" في "كِتَابُ الطَّالِبِ"؟',
+        quizOptions: [
+          'Because it is a verb',
+          'Because it is the first part of an Idafah (Mudaf)',
+          'Because it is plural',
+        ],
+        correctOptionIndex: 1,
+      ),
+    ],
+  ),
+
+  // ==========================================
+  // LEVEL 3: ADVANCED
+  // ==========================================
   WaslCourse(
     id: 'advanced-1',
     level: 'Advanced',
@@ -191,8 +268,62 @@ const List<WaslCourse> waslCoursesData = [
         quizOptions: ['Dammah (Marfu\')', 'Fathah (Mansub)', 'Kasrah (Majrur)'],
         correctOptionIndex: 1,
       ),
+      LessonItem(
+        stepNameEn: '05 • Master',
+        stepNameAr: '٠٥ • التمكّن',
+        titleEn: 'Kana and Her Sisters (كَانَ وَأَخَوَاتُهَا)',
+        titleAr: 'كَانَ وأخواتها في النواسخ',
+        arabicExample: 'كَانَ الْجَوُّ جَمِيلًا',
+        transliteration: 'Kana al-Jawwu Jamilan (The weather was pleasant)',
+        explanationEn:
+            'Unlike إِنَّ, defective verbs like كَانَ keep the subject Marfu\' (الْجَوُّ) and shift the predicate into the Mansub case (جَمِيلًا).',
+        explanationAr:
+            'على عكس (إِنَّ)، ترفع (كَانَ) المبتدأ ويُسمّى اسمها (الْجَوُّ)، وتنصب الخبر ويُسمّى خبرها (جَمِيلًا).',
+        quizQuestionEn: 'What is the grammatical case of "جَمِيلًا" after "كَانَ"?',
+        quizQuestionAr: 'ما الحالة الإعرابية لكلمة "جَمِيلًا" في "كَانَ الْجَوُّ جَمِيلًا"؟',
+        quizOptions: ['Marfu\' (Nominative)', 'Mansub (Accusative)', 'Majrur (Genitive)'],
+        correctOptionIndex: 1,
+      ),
     ],
   ),
+  WaslCourse(
+    id: 'advanced-2',
+    level: 'Advanced',
+    titleEn: 'Conditional Sentences (Uslub al-Shart)',
+    titleAr: 'أسلوب الشرط وأدواته الجازمة',
+    summaryEn:
+        'Master cause-and-effect structures using jussive conditional particles in formal prose.',
+    summaryAr:
+        'إتقان تراكيب الشرط والجزاء باستخدام أدوات الشرط الجازمة في الكتابة الفصيحة.',
+    duration: '8 Weeks',
+    moduleCount: 9,
+    lessons: [
+      LessonItem(
+        stepNameEn: '04 • Express',
+        stepNameAr: '٠٤ • التعبير',
+        titleEn: 'Jussive Conditional Particles (إِنْ / مَنْ)',
+        titleAr: 'أدوات الشرط الجازمة لفعلين',
+        arabicExample: 'مَنْ يَجْتَهِدْ يَنْجَحْ',
+        transliteration: 'Man Yajtahid Yanjah (Whoever strives succeeds)',
+        explanationEn:
+            'Particles like مَنْ (whoever) place both the condition verb (فعل الشرط: يَجْتَهِدْ) and the result verb (جواب الشرط: يَنْجَحْ) into the jussive Majzum mood (Sukun ـْ).',
+        explanationAr:
+            'تجزم (مَنْ) فعلين: الأول فعل الشرط (يَجْتَهِدْ) والثاني جواب الشرط (يَنْجَحْ)، وتكون علامة الجزم السكون في الفعل الصحيح الآخر.',
+        quizQuestionEn: 'Why do both verbs in "مَنْ يَجْتَهِدْ يَنْجَحْ" end with Sukun (ـْ)?',
+        quizQuestionAr: 'لماذا سُكّن آخر الفعلين في "مَنْ يَجْتَهِدْ يَنْجَحْ"؟',
+        quizOptions: [
+          'They are past tense',
+          'Both are jussive (Majzum) due to the conditional particle مَنْ',
+          'They are passive verbs',
+        ],
+        correctOptionIndex: 1,
+      ),
+    ],
+  ),
+
+  // ==========================================
+  // LEVEL 4: SPECIALIST
+  // ==========================================
   WaslCourse(
     id: 'specialist-1',
     level: 'Specialist',
@@ -219,6 +350,40 @@ const List<WaslCourse> waslCoursesData = [
         quizQuestionEn: 'In "الْوَقْتُ كَالسَّيْفِ", what is the particle of comparison?',
         quizQuestionAr: 'ما أداة التشبيه في قولهم: "الْوَقْتُ كَالسَّيْفِ"؟',
         quizOptions: ['الْوَقْتُ', 'كَـ (الكاف)', 'السَّيْفِ'],
+        correctOptionIndex: 1,
+      ),
+    ],
+  ),
+  WaslCourse(
+    id: 'specialist-2',
+    level: 'Specialist',
+    titleEn: 'Academic & Diplomatic Arabic',
+    titleAr: 'العربية الأكاديمية والدبلوماسية',
+    summaryEn:
+        'Draft formal research abstracts, policy briefs, and high-register institutional correspondence.',
+    summaryAr:
+        'صياغة الملخصات البحثية والمذكرات الرسمية والمراسلات المؤسسية بلغة عربية رصينة.',
+    duration: '10 Weeks',
+    moduleCount: 10,
+    lessons: [
+      LessonItem(
+        stepNameEn: '05 • Master',
+        stepNameAr: '٠٥ • التمكّن',
+        titleEn: 'Cohesive Connectors in Academic Writing',
+        titleAr: 'أدوات الربط في الكتابة الأكاديمية',
+        arabicExample: 'عَلَاوَةً عَلَى ذٰلِكَ  |  وَبِنَاءً عَلَيْهِ',
+        transliteration: '\'Alawatan \'ala Dhalika (Furthermore)  |  Wa Bina\'an \'Alayhi (Accordingly)',
+        explanationEn:
+            'Formal Arabic prose relies on explicit discourse markers like عَلاوَةً عَلَى ذٰلِكَ (furthermore) and وَبِنَاءً عَلَيْهِ (accordingly) to signal logical progression between paragraphs.',
+        explanationAr:
+            'تعتمد الكتابة الأكاديمية الرصينة على روابط منطقية واضحة مثل (علاوةً على ذلك) للإضافة و(وبناءً عليه) للاستنتاج.',
+        quizQuestionEn: 'Which phrase expresses logical conclusion ("Accordingly")?',
+        quizQuestionAr: 'أيّ عبارة تُستخدم للدلالة على النتيجة والاستنتاج؟',
+        quizOptions: [
+          'عَلَاوَةً عَلَى ذٰلِكَ',
+          'وَبِنَاءً عَلَيْهِ',
+          'عَلَى الرَّغْمِ مِنْ',
+        ],
         correctOptionIndex: 1,
       ),
     ],
