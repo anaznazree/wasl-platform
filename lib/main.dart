@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'theme/wasl_colors.dart';
+import 'data/wasl_courses.dart';
 import 'pages/home_page.dart';
 import 'pages/learn_page.dart';
 import 'pages/lab_page.dart';
-import 'pages/speak_page.dart';     // 1. Add your 4th page import
-import 'pages/insights_page.dart';  // 2. Add your 5th page import
+import 'pages/speak_page.dart';
+import 'pages/insights_page.dart';
+import 'pages/dashboard_page.dart';
+import 'pages/course_detail_page.dart';
 
 void main() {
   runApp(const WaslApp());
@@ -34,6 +37,89 @@ class _WaslAppState extends State<WaslApp> {
     });
   }
 
+  void _openSearchDialog(BuildContext context) {
+    String query = '';
+    showDialog(
+      context: context,
+      builder: (ctx) {
+        return StatefulBuilder(
+          builder: (ctx, setDialogState) {
+            final matches = waslCoursesData.where((c) {
+              final q = query.toLowerCase();
+              return c.titleEn.toLowerCase().contains(q) ||
+                  c.titleAr.contains(query) ||
+                  c.level.toLowerCase().contains(q);
+            }).toList();
+
+            return AlertDialog(
+              backgroundColor: WaslColors.warmIvory,
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16)),
+              title: Text(
+                isArabic ? 'البحث في منظومة وَصْل' : 'Search WASL Ecosystem',
+                style: const TextStyle(
+                  color: WaslColors.deepTeal,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+              content: SizedBox(
+                width: 460,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    TextField(
+                      autofocus: true,
+                      onChanged: (val) => setDialogState(() => query = val),
+                      decoration: InputDecoration(
+                        hintText: isArabic
+                            ? 'ابحث عن دورة أو مستوى...'
+                            : 'Search courses, grammar, or pathways...',
+                        prefixIcon: const Icon(Icons.search,
+                            color: WaslColors.deepTeal),
+                        filled: true,
+                        fillColor: WaslColors.cardSurface,
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(10),
+                          borderSide: BorderSide.none,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                    ...matches.map((course) {
+                      return ListTile(
+                        title: Text(
+                          isArabic ? course.titleAr : course.titleEn,
+                          style: const TextStyle(
+                            color: WaslColors.deepTeal,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        subtitle: Text('${course.level} • ${course.duration}'),
+                        trailing: const Icon(Icons.arrow_forward, size: 16),
+                        onTap: () {
+                          Navigator.pop(ctx);
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => CourseDetailPage(
+                                course: course,
+                                isArabic: isArabic,
+                              ),
+                            ),
+                          );
+                        },
+                      );
+                    }),
+                  ],
+                ),
+              ),
+            );
+          },
+        );
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final activeFontFamily = isArabic
@@ -41,7 +127,7 @@ class _WaslAppState extends State<WaslApp> {
         : GoogleFonts.manrope().fontFamily;
 
     return MaterialApp(
-      title: 'WASL | وَصْل',
+      title: 'WASL (وَصْل) | Connect with Arabic',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         scaffoldBackgroundColor: WaslColors.warmIvory,
@@ -54,40 +140,43 @@ class _WaslAppState extends State<WaslApp> {
         ),
         useMaterial3: true,
       ),
-      home: Directionality(
-        textDirection: isArabic ? TextDirection.rtl : TextDirection.ltr,
-        child: Scaffold(
-          body: Column(
-            children: [
-              _buildNavbar(),
-              Expanded(
-                child: IndexedStack(
-  index: currentPageIndex,
-  children: [
-    HomePage(
-      isArabic: isArabic,
-      onExploreTap: () => changePage(1),
-      onLabTap: () => changePage(2),
-      onSpeakTap: () => changePage(3),
-      onProTap: () => changePage(1),
-      onInsightsTap: () => changePage(4),
-      onNavigate: changePage,
-    ),
-    LearnPage(isArabic: isArabic, onNavigate: changePage),
-    LabPage(isArabic: isArabic, onNavigate: changePage),
-    SpeakPage(isArabic: isArabic, onNavigate: changePage),
-    InsightsPage(isArabic: isArabic, onNavigate: changePage),
-  ],
-),
-              ),
-            ],
+      home: Builder(
+        builder: (scaffoldContext) => Directionality(
+          textDirection: isArabic ? TextDirection.rtl : TextDirection.ltr,
+          child: Scaffold(
+            body: Column(
+              children: [
+                _buildNavbar(scaffoldContext),
+                Expanded(
+                  child: IndexedStack(
+                    index: currentPageIndex,
+                    children: [
+                      HomePage(
+                        isArabic: isArabic,
+                        onExploreTap: () => changePage(1),
+                        onLabTap: () => changePage(2),
+                        onSpeakTap: () => changePage(3),
+                        onProTap: () => changePage(1),
+                        onInsightsTap: () => changePage(4),
+                        onNavigate: changePage,
+                      ),
+                      LearnPage(isArabic: isArabic, onNavigate: changePage),
+                      LabPage(isArabic: isArabic, onNavigate: changePage),
+                      SpeakPage(isArabic: isArabic, onNavigate: changePage),
+                      InsightsPage(isArabic: isArabic, onNavigate: changePage),
+                      DashboardPage(isArabic: isArabic, onNavigate: changePage),
+                    ],
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),
     );
   }
 
-  Widget _buildNavbar() {
+  Widget _buildNavbar(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
         color: WaslColors.warmIvory,
@@ -95,14 +184,17 @@ class _WaslAppState extends State<WaslApp> {
           bottom: BorderSide(color: WaslColors.deepTeal.withValues(alpha: 0.12)),
         ),
       ),
-      padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
+      padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 14),
       child: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 1180),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          child: Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: 20,
+            runSpacing: 12,
             children: [
-              // Brand Logo (Index 0 = Home)
+              // Brand Logo
               InkWell(
                 onTap: () => changePage(0),
                 child: Row(
@@ -139,31 +231,63 @@ class _WaslAppState extends State<WaslApp> {
                 ),
               ),
 
-              // Navigation Links & Language Toggle
+              // Center Navigation Links
               Row(
+                mainAxisSize: MainAxisSize.min,
                 children: [
                   _navItem(isArabic ? 'التعلّم' : 'Learn', 1),
-                  const SizedBox(width: 24),
+                  const SizedBox(width: 22),
                   _navItem(isArabic ? 'المختبر' : 'Lab', 2),
-                  const SizedBox(width: 24),
+                  const SizedBox(width: 22),
                   _navItem(isArabic ? 'التواصل' : 'Speak', 3),
-                  const SizedBox(width: 24),
+                  const SizedBox(width: 22),
                   _navItem(isArabic ? 'المعرفة' : 'Insights', 4),
-                  const SizedBox(width: 28),
+                ],
+              ),
+
+              // Right Actions: Search + Language Toggle + Demo Dashboard
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  IconButton(
+                    onPressed: () => _openSearchDialog(context),
+                    icon: const Icon(Icons.search, color: WaslColors.deepTeal),
+                    tooltip: isArabic ? 'بحث' : 'Search',
+                  ),
+                  const SizedBox(width: 6),
                   OutlinedButton.icon(
                     onPressed: toggleLanguage,
                     style: OutlinedButton.styleFrom(
                       foregroundColor: WaslColors.deepTeal,
-                      side: const BorderSide(color: WaslColors.deepTeal),
+                      side: BorderSide(
+                          color: WaslColors.deepTeal.withValues(alpha: 0.35)),
                       padding: const EdgeInsets.symmetric(
-                          horizontal: 14, vertical: 10),
+                          horizontal: 12, vertical: 10),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(8),
                       ),
                     ),
                     icon: const Icon(Icons.language, size: 16),
                     label: Text(
-                      isArabic ? 'English' : 'EN / عربي',
+                      isArabic ? 'EN' : 'عربي',
+                      style: const TextStyle(fontWeight: FontWeight.w700),
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  ElevatedButton(
+                    onPressed: () => changePage(5),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: WaslColors.deepTeal,
+                      foregroundColor: WaslColors.warmIvory,
+                      elevation: 0,
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 16, vertical: 12),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                    ),
+                    child: Text(
+                      isArabic ? 'لوحة المتعلّم' : 'Learner Demo',
                       style: const TextStyle(fontWeight: FontWeight.w700),
                     ),
                   ),

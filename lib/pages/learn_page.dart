@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import '../theme/wasl_colors.dart';
 import '../widgets/wasl_footer.dart';
+import '../data/wasl_courses.dart';
+import 'course_detail_page.dart';
 
 class LearnPage extends StatefulWidget {
   final bool isArabic;
@@ -19,45 +21,12 @@ class LearnPage extends StatefulWidget {
 class _LearnPageState extends State<LearnPage> {
   String selectedLevel = 'All';
 
-  final sampleCourses = [
-    {
-      'level': 'Foundation',
-      'titleEn': 'Arabic Script & Phonetics',
-      'titleAr': 'الحروف العربية والصوتيات',
-      'duration': '4 Weeks',
-    },
-    {
-      'level': 'Foundation',
-      'titleEn': 'Essential Nominal Sentences',
-      'titleAr': 'أساسيات الجملة الاسمية',
-      'duration': '6 Weeks',
-    },
-    {
-      'level': 'Intermediate',
-      'titleEn': 'Verb Forms & Morphology (Sarf)',
-      'titleAr': 'أوزان الأفعال وعلم الصرف',
-      'duration': '8 Weeks',
-    },
-    {
-      'level': 'Advanced',
-      'titleEn': 'Classical Syntax & I\'rab Mastery',
-      'titleAr': 'إتقان النحو التطبيقي والإعراب',
-      'duration': '10 Weeks',
-    },
-    {
-      'level': 'Specialist',
-      'titleEn': 'Arabic Rhetoric (Al-Balaghah)',
-      'titleAr': 'علوم البلاغة والبيان',
-      'duration': '12 Weeks',
-    },
-  ];
-
   @override
   Widget build(BuildContext context) {
     final levels = ['All', 'Foundation', 'Intermediate', 'Advanced', 'Specialist'];
     final filtered = selectedLevel == 'All'
-        ? sampleCourses
-        : sampleCourses.where((c) => c['level'] == selectedLevel).toList();
+        ? waslCoursesData
+        : waslCoursesData.where((c) => c.level == selectedLevel).toList();
 
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -86,7 +55,17 @@ class _LearnPageState extends State<LearnPage> {
                               color: WaslColors.deepTeal,
                             ),
                           ),
-                          const SizedBox(height: 20),
+                          const SizedBox(height: 8),
+                          Text(
+                            widget.isArabic
+                                ? 'اختر أي مسار لاستعراض المنهج والدرس التفاعلي:'
+                                : 'Select any course below to inspect its structured modules and interactive lesson:',
+                            style: TextStyle(
+                              fontSize: 16,
+                              color: WaslColors.deepTeal.withValues(alpha: 0.75),
+                            ),
+                          ),
+                          const SizedBox(height: 24),
                           Wrap(
                             spacing: 10,
                             runSpacing: 10,
@@ -112,56 +91,109 @@ class _LearnPageState extends State<LearnPage> {
                             spacing: 20,
                             runSpacing: 20,
                             children: filtered.map((course) {
-                              return Container(
-                                width: 340,
-                                padding: const EdgeInsets.all(24),
-                                decoration: BoxDecoration(
-                                  color: WaslColors.cardSurface,
-                                  borderRadius: BorderRadius.circular(14),
-                                  border: Border.all(
-                                      color: WaslColors.deepTeal
-                                          .withValues(alpha: 0.12)),
-                                ),
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Container(
-                                      padding: const EdgeInsets.symmetric(
-                                          horizontal: 10, vertical: 4),
-                                      decoration: BoxDecoration(
-                                        color: WaslColors.sageGreen
-                                            .withValues(alpha: 0.2),
-                                        borderRadius: BorderRadius.circular(6),
+                              return InkWell(
+                                onTap: () {
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (_) => CourseDetailPage(
+                                        course: course,
+                                        isArabic: widget.isArabic,
                                       ),
-                                      child: Text(
-                                        course['level']!,
+                                    ),
+                                  );
+                                },
+                                borderRadius: BorderRadius.circular(14),
+                                child: Container(
+                                  width: 340,
+                                  padding: const EdgeInsets.all(24),
+                                  decoration: BoxDecoration(
+                                    color: WaslColors.cardSurface,
+                                    borderRadius: BorderRadius.circular(14),
+                                    border: Border.all(
+                                        color: WaslColors.deepTeal
+                                            .withValues(alpha: 0.12)),
+                                  ),
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.spaceBetween,
+                                        children: [
+                                          Container(
+                                            padding: const EdgeInsets.symmetric(
+                                                horizontal: 10, vertical: 4),
+                                            decoration: BoxDecoration(
+                                              color: WaslColors.sageGreen
+                                                  .withValues(alpha: 0.2),
+                                              borderRadius:
+                                                  BorderRadius.circular(6),
+                                            ),
+                                            child: Text(
+                                              course.level,
+                                              style: const TextStyle(
+                                                color: WaslColors.deepTeal,
+                                                fontWeight: FontWeight.w700,
+                                                fontSize: 12,
+                                              ),
+                                            ),
+                                          ),
+                                          Text(
+                                            course.duration,
+                                            style: const TextStyle(
+                                              color: WaslColors.mutedGold,
+                                              fontWeight: FontWeight.w700,
+                                              fontSize: 13,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                      const SizedBox(height: 16),
+                                      Text(
+                                        widget.isArabic
+                                            ? course.titleAr
+                                            : course.titleEn,
                                         style: const TextStyle(
+                                          fontSize: 19,
+                                          fontWeight: FontWeight.w800,
                                           color: WaslColors.deepTeal,
-                                          fontWeight: FontWeight.w700,
-                                          fontSize: 12,
                                         ),
                                       ),
-                                    ),
-                                    const SizedBox(height: 14),
-                                    Text(
-                                      widget.isArabic
-                                          ? course['titleAr']!
-                                          : course['titleEn']!,
-                                      style: const TextStyle(
-                                        fontSize: 19,
-                                        fontWeight: FontWeight.w800,
-                                        color: WaslColors.deepTeal,
+                                      const SizedBox(height: 8),
+                                      Text(
+                                        widget.isArabic
+                                            ? course.summaryAr
+                                            : course.summaryEn,
+                                        style: TextStyle(
+                                          color: WaslColors.deepTeal
+                                              .withValues(alpha: 0.75),
+                                          fontSize: 13.5,
+                                          height: 1.5,
+                                        ),
                                       ),
-                                    ),
-                                    const SizedBox(height: 8),
-                                    Text(
-                                      course['duration']!,
-                                      style: const TextStyle(
-                                        color: WaslColors.mutedGold,
-                                        fontWeight: FontWeight.w700,
+                                      const SizedBox(height: 18),
+                                      Row(
+                                        children: [
+                                          Text(
+                                            widget.isArabic
+                                                ? 'افتح الدرس'
+                                                : 'Open Lesson',
+                                            style: const TextStyle(
+                                              color: WaslColors.deepTeal,
+                                              fontWeight: FontWeight.w800,
+                                              fontSize: 13.5,
+                                            ),
+                                          ),
+                                          const SizedBox(width: 6),
+                                          const Icon(Icons.arrow_forward,
+                                              size: 16,
+                                              color: WaslColors.deepTeal),
+                                        ],
                                       ),
-                                    ),
-                                  ],
+                                    ],
+                                  ),
                                 ),
                               );
                             }).toList(),
